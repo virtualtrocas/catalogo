@@ -1,0 +1,36 @@
+BIOPRINT | CATÁLOGO TÉCNICO DICOM
+Versão demonstrativa local 1.1
+
+COMO ABRIR
+1. Extraia a pasta bioprint_catalogo.
+2. Abra a pasta no Visual Studio Code.
+3. Abra index.html no navegador (ou use a extensão Live Server).
+4. Os dados ficam salvos no armazenamento local do navegador utilizado.
+
+RECURSOS DESTA VERSÃO
+- Cadastro de clientes com nome do servidor, ID AnyDesk e ID RustDesk.
+- Atalho AnyDesk no formato anydesk://ID (depende do aplicativo instalado e da permissão do navegador).
+- Perfis vinculados a clientes ou perfis genéricos sem cliente.
+- Campo para marca e modelo do mamógrafo (ex.: GE, Siemens, Lotus).
+- Parâmetros do conversor: gama, saturação, contraste, brilho, preto, branco, filtro,
+  perfil ICC, zoom, AETitle, porta e ajustes avançados de saída.
+- Gerador de sugestões para tons de cinza, mais claro, mais escuro, mais contraste
+  e mais resolução/definição.
+- Exportação e importação de backup JSON.
+
+SOBRE O GERADOR
+Os valores gerados são sugestões experimentais para iniciar testes. O gerador não
+conhece a resposta tonal real do conjunto impressora/driver/mídia, nem o LUT aplicado.
+Não aplica configurações diretamente no conversor e não certifica qualidade clínica.
+Valide cada perfil com padrões de teste e avaliação técnica antes de marcar como Validado.
+A opção “mais resolução” não aumenta a resolução física da impressora; orienta a evitar
+ampliação e filtros adicionais desnecessários.
+
+IMPORTANTE
+Esta versão é um protótipo local. Não possui autenticação real, banco de dados
+centralizado, sincronização entre usuários, controle de acesso ou hospedagem.
+Não utilize dados de pacientes ou informações clínicas identificáveis.
+Faça backups frequentes pelo recurso Exportar backup.
+
+Para uso compartilhado em produção, será necessário integrar backend seguro
+(Supabase/PostgreSQL ou equivalente), autenticação e políticas de acesso.

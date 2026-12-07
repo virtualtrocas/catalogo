@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Catálogo técnico BIOPRINT de configurações de impressão DICOM.">
+  <title>BIOPRINT | Catálogo Técnico DICOM</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-mark">B</div>
+      <div><strong>BIOPRINT</strong><small>CATÁLOGO TÉCNICO DICOM</small></div>
+    </div>
+    <div class="nav-label">MENU PRINCIPAL</div>
+    <nav class="nav">
+      <button class="nav-link active" data-page="dashboard"><span>▦</span> Visão geral</button>
+      <button class="nav-link" data-page="profiles"><span>☷</span> Perfis de impressão</button>
+      <button class="nav-link" data-page="generator"><span>⚙</span> Gerador de configuração</button>
+      <button class="nav-link" data-page="clients"><span>♙</span> Clientes</button>
+      <button class="nav-link" data-page="equipment"><span>▣</span> Equipamentos</button>
+      <button class="nav-link" data-page="history"><span>◷</span> Histórico</button>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="sidebar-help"><b>Base técnica interna</b><span>Centralize parâmetros, testes e boas práticas de impressão.</span></div>
+      <small> BIOPRINT • Uso interno</small>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="icon-button mobile-menu" id="menuToggle" aria-label="Abrir menu">☰</button>
+      <div class="breadcrumb">BIOPRINT <span>/</span> <b id="pageName">Visão geral</b></div>
+      <div class="top-actions">
+        <span class="connection"><i></i> Dados neste dispositivo</span>
+        <button class="avatar" id="techButton" title="Definir técnico">T</button>
+      </div>
+    </header>
+
+    <div class="content">
+      <section class="page active" id="page-dashboard">
+        <div class="page-heading">
+          <div><div class="eyebrow">CENTRAL DE INFORMAÇÕES</div><h1>Visão geral</h1><p>Acompanhe os cadastros e consulte as configurações técnicas da BIOPRINT.</p></div>
+          <button class="btn btn-primary" data-action="new-profile">＋ Novo perfil</button>
+        </div>
+        <div class="notice"><b>Modo local:</b> os registros ficam salvos neste navegador. Para compartilhar dados entre técnicos, será necessário integrar um banco de dados em nuvem.</div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-icon blue">☷</div><span>Perfis cadastrados</span><strong id="statProfiles">0</strong><small>Configurações registradas</small></article>
+          <article class="stat-card"><div class="stat-icon violet">♙</div><span>Clientes</span><strong id="statClients">0</strong><small>Clínicas e unidades</small></article>
+          <article class="stat-card"><div class="stat-icon orange">▣</div><span>Equipamentos</span><strong id="statEquipment">0</strong><small>Modelos cadastrados</small></article>
+          <article class="stat-card"><div class="stat-icon green">✓</div><span>Perfis validados</span><strong id="statValidated">0</strong><small>Com validação registrada</small></article>
+        </div>
+        <div class="dashboard-grid">
+          <article class="panel">
+            <div class="panel-heading"><div><h2>Perfis recentes</h2><p>Últimas configurações adicionadas ao catálogo.</p></div><button class="btn btn-ghost" data-go="profiles">Ver todos →</button></div>
+            <div id="recentProfiles" class="table-container"></div>
+          </article>
+          <article class="panel quick-panel">
+            <div class="panel-heading"><div><h2>Acesso rápido</h2><p>Atalhos para organizar a base técnica.</p></div></div>
+            <button class="quick-link" data-action="new-profile"><span class="quick-icon">＋</span><span><b>Novo perfil de impressão</b><small>Registrar parâmetros e resultado</small></span><i>›</i></button>
+            <button class="quick-link" data-go="generator"><span class="quick-icon">⚙</span><span><b>Gerar configuração inicial</b><small>Sugerir ajustes conforme a solicitação</small></span><i>›</i></button>
+            <button class="quick-link" data-action="new-client"><span class="quick-icon">♙</span><span><b>Cadastrar cliente</b><small>Adicionar clínica ou unidade</small></span><i>›</i></button>
+            <button class="quick-link" data-action="new-equipment"><span class="quick-icon">▣</span><span><b>Cadastrar equipamento</b><small>Adicionar modelo de impressora</small></span><i>›</i></button>
+            <button class="quick-link" data-action="backup"><span class="quick-icon">⇩</span><span><b>Exportar backup</b><small>Salvar uma cópia dos dados</small></span><i>›</i></button>
+          </article>
+        </div>
+      </section>
+
+      <section class="page" id="page-profiles">
+        <div class="page-heading"><div><div class="eyebrow">BANCO DE CONFIGURAÇÕES</div><h1>Perfis de impressão</h1><p>Consulte os parâmetros por cliente, impressora, aplicação e mídia.</p></div><button class="btn btn-primary" data-action="new-profile">＋ Novo perfil</button></div>
+        <article class="panel">
+          <div class="toolbar"><input id="profileSearch" class="search-input" placeholder="⌕  Pesquisar cliente, impressora, aplicação ou mídia..."><select id="profileStatus" class="select"><option value="">Todos os status</option><option>Validado</option><option>Pendente</option><option>Em teste</option></select><select id="profileApp" class="select"><option value="">Todas as aplicações</option></select></div>
+          <div id="profilesTable" class="table-container"></div>
+        </article>
+      </section>
+
+      <section class="page" id="page-generator">
+        <div class="page-heading"><div><div class="eyebrow">ASSISTENTE DE AJUSTE</div><h1>Gerador de configuração</h1><p>Gere uma sugestão inicial de parâmetros conforme a necessidade relatada pelo técnico.</p></div></div>
+        <div class="notice"><b>Atenção técnica:</b> os valores gerados são sugestões para iniciar testes. Não representam calibração validada, não substituem avaliação da imagem nem devem ser aplicados automaticamente em exames clínicos.</div>
+        <article class="panel generator-panel">
+          <div class="form-grid">
+            <div class="field"><label for="generatorGoal">Objetivo solicitado</label><select class="form-control" id="generatorGoal"><option value="gray">Tons de cinza</option><option value="lighter">Mais claro</option><option value="darker">Mais escuro</option><option value="contrast">Mais contraste</option><option value="resolution">Mais resolução / definição</option></select></div>
+            <div class="field"><label for="generatorBase">Ponto de partida</label><select class="form-control" id="generatorBase"><option value="default">Padrão sugerido BIOPRINT</option><option value="neutral">Neutro / sem perfil anterior</option></select></div>
+            <div class="field"><label for="generatorApplication">Aplicação</label><select class="form-control" id="generatorApplication"><option>Mamografia</option><option>Odontologia</option><option>Radiologia geral</option><option>Outro</option></select></div>
+            <div class="field"><label for="generatorMedia">Mídia</label><input class="form-control" id="generatorMedia" value="Película radiográfica PET azul"></div>
+          </div>
+          <div class="form-actions"><button class="btn btn-primary" id="generateConfig">Gerar sugestão de configuração</button></div>
+          <div id="generatorResult" class="generator-result"></div>
+        </article>
+      </section>
+
+      <section class="page" id="page-clients">
+        <div class="page-heading"><div><div class="eyebrow">CADASTRO</div><h1>Clientes</h1><p>Clínicas, instituições e unidades atendidas pela BIOPRINT.</p></div><button class="btn btn-primary" data-action="new-client">＋ Novo cliente</button></div>
+        <article class="panel"><div class="toolbar"><input id="clientSearch" class="search-input" placeholder="⌕  Pesquisar cliente ou cidade..."></div><div id="clientsTable" class="table-container"></div></article>
+      </section>
+
+      <section class="page" id="page-equipment">
+        <div class="page-heading"><div><div class="eyebrow">CADASTRO TÉCNICO</div><h1>Equipamentos</h1><p>Modelos de impressoras e equipamentos utilizados nas instalações.</p></div><button class="btn btn-primary" data-action="new-equipment">＋ Novo equipamento</button></div>
+        <article class="panel"><div class="toolbar"><input id="equipmentSearch" class="search-input" placeholder="⌕  Pesquisar fabricante ou modelo..."></div><div id="equipmentTable" class="table-container"></div></article>
+      </section>
+
+      <section class="page" id="page-history">
+        <div class="page-heading"><div><div class="eyebrow">RASTREABILIDADE</div><h1>Histórico</h1><p>Registro de cadastros e alterações realizados neste navegador.</p></div><button class="btn btn-secondary" data-action="backup">⇩ Exportar histórico</button></div>
+        <article class="panel"><div id="historyTable" class="table-container"></div></article>
+      </section>
+    </div>
+    <footer class="footer">BIOPRINT • Catálogo Técnico DICOM <span>Protótipo local — versão 1.1</span></footer>
+  </main>
+</div>
+
+<div class="modal-backdrop hidden" id="modalBackdrop">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-header"><div><div class="eyebrow">BIOPRINT • CADASTRO</div><h2 id="modalTitle">Novo registro</h2></div><button class="icon-button" id="modalClose" aria-label="Fechar">×</button></div>
+    <div id="modalBody"></div>
+  </div>
+</div>
+<div class="toast-region" id="toastRegion" aria-live="polite"></div>
+<input type="file" id="importFile" accept="application/json,.json" hidden>
+<script src="js/app.js"></script>
+</body>
+</html>
